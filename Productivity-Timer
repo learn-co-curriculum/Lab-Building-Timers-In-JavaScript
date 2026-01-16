@@ -1,0 +1,50 @@
+// --- 1️⃣ Countdown Timer ---
+// Logs remaining seconds every second and stops at 0
+function countdownTimer(seconds) {
+    let remaining = seconds;
+
+    const intervalId = setInterval(() => {
+        console.log(`Time remaining: ${remaining}s`);
+        remaining--;
+
+        if (remaining < 0) {
+            console.log("Countdown finished!");
+            clearInterval(intervalId);
+        }
+    }, 1000);
+}
+
+// Example: 5-second countdown
+countdownTimer(5);
+
+// --- 2️⃣ Delayed Reminder ---
+// Logs a message after a specific delay in milliseconds
+function delayedReminder(message, delayMs) {
+    setTimeout(() => {
+        console.log(`Reminder: ${message}`);
+    }, delayMs);
+}
+
+// Example: remind after 3 seconds
+delayedReminder("Take a short break!", 3000);
+
+// --- 3️⃣ Recurring Timer ---
+// Repeats an action at fixed intervals until explicitly stopped
+function recurringTimer(action, intervalMs, stopAfterMs) {
+    const intervalId = setInterval(() => {
+        action();
+    }, intervalMs);
+
+    // Optional: stop after a certain time
+    if (stopAfterMs) {
+        setTimeout(() => {
+            clearInterval(intervalId);
+            console.log("Recurring timer stopped.");
+        }, stopAfterMs);
+    }
+
+    return intervalId; // can be used to stop manually later
+}
+
+// Example: Log "Stay focused!" every 2 seconds, stop after 10 seconds
+recurringTimer(() => console.log("Stay focused!"), 2000, 10000);
